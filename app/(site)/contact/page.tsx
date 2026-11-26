@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { site } from '@/lib/site';
+import { trackLead } from '@/lib/analytics';
 
 export default function ContactPage() {
   const router = useRouter();
@@ -46,6 +47,7 @@ export default function ContactPage() {
         throw new Error(data.error || 'Failed to submit message.');
       }
 
+      trackLead('contact_page', form.role === 'supplier' ? 'supplier' : 'business');
       toast.success('Thanks, your message has been received.');
       router.push(`/enquiry-sent?type=${form.role}&ref=${encodeURIComponent(data.referenceId || '')}`);
     } catch (err: any) {

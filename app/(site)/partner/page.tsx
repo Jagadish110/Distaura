@@ -7,6 +7,7 @@ import {
   CheckCircle2, ArrowRight, Lock, Globe2, FileCheck
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { trackLead } from '@/lib/analytics';
 
 export default function PartnerWithUsPage() {
   const router = useRouter();
@@ -53,6 +54,7 @@ export default function PartnerWithUsPage() {
         throw new Error(data.error || 'Failed to submit partnership request.');
       }
 
+      trackLead('supplier_partner', 'supplier');
       toast.success('Partnership request submitted successfully!');
       router.push(`/enquiry-sent?type=supplier&ref=${encodeURIComponent(data.referenceId || '')}`);
     } catch (err: any) {

@@ -39,6 +39,14 @@ export const metadata: Metadata = {
     apple: '/icon-180.png',
   },
   robots: { index: true, follow: true },
+  // Ownership tags for Google Search Console and Meta Business. Set in the environment;
+  // a DNS TXT record works too and covers every subdomain.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION
+      ? { 'facebook-domain-verification': process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION }
+      : undefined,
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -7,6 +7,7 @@ import {
   Clock, Headphones, Sparkles, Building2
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { trackLead } from '@/lib/analytics';
 
 function SolutionForm() {
   const router = useRouter();
@@ -67,6 +68,7 @@ function SolutionForm() {
         throw new Error(data.error || 'Failed to submit enquiry.');
       }
 
+      trackLead('request_quote', 'business', prefillProduct);
       toast.success('Your requirement was submitted successfully!');
       router.push(`/enquiry-sent?type=business&ref=${encodeURIComponent(data.referenceId || '')}`);
     } catch (err: any) {

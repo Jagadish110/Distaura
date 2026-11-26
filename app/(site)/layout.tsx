@@ -1,5 +1,6 @@
 import { NavBar } from '@/components/site/nav-bar';
 import { SiteFooter } from '@/components/site/footer';
+import { Analytics } from '@/components/site/analytics';
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -7,6 +8,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <NavBar />
       <main id="main">{children}</main>
       <SiteFooter />
+      <Analytics />
     </div>
   );
 }

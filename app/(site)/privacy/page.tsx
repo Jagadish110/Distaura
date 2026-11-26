@@ -18,7 +18,7 @@ export default function PrivacyPage() {
         <h1 className="mt-6 font-display text-3xl sm:text-4xl font-extrabold text-stone-100">
           Privacy Policy
         </h1>
-        <p className="mt-2 text-xs text-[var(--muted)]">Last updated: October 2026.</p>
+        <p className="mt-2 text-xs text-[var(--muted)]">Last updated: November 2026.</p>
 
         <div className="mt-10 space-y-8 rounded-3xl border border-white/10 bg-[#1c1d1a] p-8 sm:p-12 text-xs sm:text-sm leading-relaxed text-stone-300">
           <section>
@@ -50,7 +50,14 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-lg font-bold text-stone-100">5. Security</h2>
+            <h2 className="font-display text-lg font-bold text-stone-100">5. Cookies and analytics</h2>
+            <p className="mt-2 text-[var(--muted)] leading-relaxed">
+              We use Google Analytics and the Meta Pixel to understand how visitors use this website and to measure our advertising. These tools set cookies and record pages viewed, links clicked and whether an enquiry was submitted. We do not send them the name, email, phone number or message you enter in our forms. You can block these cookies in your browser settings, or opt out of Google Analytics with Google&apos;s opt-out browser add-on.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="font-display text-lg font-bold text-stone-100">6. Security</h2>
             <p className="mt-2 text-[var(--muted)] leading-relaxed">
               We use reasonable technical and organisational measures to protect your information, but no online service can guarantee absolute security.
             </p>

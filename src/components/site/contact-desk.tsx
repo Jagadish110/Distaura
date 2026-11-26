@@ -3,6 +3,7 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Button } from "@/components/site/button";
+import { trackLead } from "@/lib/analytics";
 
 export function ContactDesk() {
   const router = useRouter();
@@ -38,6 +39,7 @@ export function ContactDesk() {
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error || "Could not send your enquiry.");
+      trackLead("home_contact", role);
       toast.success("Thanks, your enquiry has been received.");
       router.push(`/enquiry-sent?type=${role}&ref=${encodeURIComponent(json.referenceId || "")}`);
     } catch (err) {
