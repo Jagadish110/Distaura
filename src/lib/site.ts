@@ -34,3 +34,9 @@ export function whatsappLink(message?: string) {
   const base = `https://wa.me/${site.whatsapp}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
+
+// Public address for sitemap, robots and share images. A localhost NEXT_PUBLIC_APP_URL
+// left in the hosting settings must never reach search engines.
+const appUrl = process.env.NEXT_PUBLIC_APP_URL;
+export const siteUrl =
+  appUrl && !appUrl.includes('localhost') ? appUrl.replace(/\/$/, '') : 'https://www.distaura.com';

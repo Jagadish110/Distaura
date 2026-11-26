@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Sora, Manrope } from 'next/font/google';
 import { Toaster } from 'sonner';
 import { AuthProvider } from '@/lib/auth/auth-provider';
+import { siteUrl } from '@/lib/site';
 import '@/styles.css';
 
 const sora = Sora({
@@ -25,11 +26,11 @@ export const metadata: Metadata = {
   },
   description:
     'Distaura connects software and service suppliers with Indian businesses. Explore solutions and request a written quote.',
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? 'https://distaura.com'),
+  metadataBase: new URL(siteUrl),
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: 'https://distaura.com',
+    url: siteUrl,
     siteName: 'Distaura',
     images: [{ url: '/og.jpg', width: 1200, height: 630 }],
   },
