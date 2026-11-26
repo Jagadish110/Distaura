@@ -1,3 +1,4 @@
+import { requireStaff } from '@/lib/auth/require-staff';
 import { NextResponse } from 'next/server';
 import { createAdminSupabaseClient } from '@/lib/supabase/server';
 
@@ -6,6 +7,9 @@ import { createAdminSupabaseClient } from '@/lib/supabase/server';
  * Deletes a supplier (cascades to agreements, products via FK).
  */
 export async function DELETE(request: Request) {
+  const denied = await requireStaff();
+  if (denied) return denied;
+
   const { searchParams } = new URL(request.url);
   const id = searchParams.get('id');
 
@@ -29,6 +33,9 @@ export async function DELETE(request: Request) {
 }
 
 export async function GET() {
+  const denied = await requireStaff();
+  if (denied) return denied;
+
   try {
     const supabase = createAdminSupabaseClient();
 
@@ -76,6 +83,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const denied = await requireStaff();
+  if (denied) return denied;
+
   try {
     const body = await request.json();
     const { name, contact_name, email, phone, city, state, commission_value, due_days } = body;

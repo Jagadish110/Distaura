@@ -1,3 +1,4 @@
+import { requireStaff } from '@/lib/auth/require-staff';
 import { NextResponse } from 'next/server';
 import { createAdminSupabaseClient } from '@/lib/supabase/server';
 
@@ -6,6 +7,9 @@ import { createAdminSupabaseClient } from '@/lib/supabase/server';
  * Deletes a product and its plans (cascade via FK).
  */
 export async function DELETE(request: Request) {
+  const denied = await requireStaff();
+  if (denied) return denied;
+
   const { searchParams } = new URL(request.url);
   const id = searchParams.get('id');
 
@@ -34,6 +38,9 @@ export async function DELETE(request: Request) {
  * Creates product + default Standard plan, bypassing RLS with service-role key.
  */
 export async function POST(request: Request) {
+  const denied = await requireStaff();
+  if (denied) return denied;
+
   try {
     const body = await request.json();
     const { name, slug, category_id, supplier_id, short_desc, price_paise, sort_order } = body;
@@ -104,6 +111,9 @@ export async function POST(request: Request) {
  * Returns all products with their plans, category name, supplier name.
  */
 export async function GET() {
+  const denied = await requireStaff();
+  if (denied) return denied;
+
   try {
     const supabase = createAdminSupabaseClient();
 

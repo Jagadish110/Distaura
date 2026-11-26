@@ -1,7 +1,11 @@
+import { requireStaff } from '@/lib/auth/require-staff';
 import { NextResponse } from 'next/server';
 import { createAdminSupabaseClient } from '@/lib/supabase/server';
 
 export async function GET() {
+  const denied = await requireStaff();
+  if (denied) return denied;
+
   try {
     const supabase = createAdminSupabaseClient();
 
@@ -50,6 +54,9 @@ export async function GET() {
 }
 
 export async function PATCH(request: Request) {
+  const denied = await requireStaff();
+  if (denied) return denied;
+
   try {
     const { id } = await request.json();
     if (!id) return NextResponse.json({ error: 'id required' }, { status: 400 });
