@@ -855,3 +855,12 @@ main {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.18);
 }
+/* Founders' portal: dense working UI, not the marketing type scale. */
+.founders-ui h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+.founders-ui h2 {
+  font-size: 1.125rem;
+  line-height: 1.35;
+}

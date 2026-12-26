@@ -1,6 +1,56 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
+const FOUNDERS_HOST = /^admin\.(distaura\.com|localhost(:\d+)?)$/;
+const FOUNDERS_PUBLIC_PATHS = ['/login', '/forgot-password', '/auth/'];
+
+/**
+ * Refreshes the session and rewrites into app/founders. This redirect is only a
+ * convenience: pages, server actions and RLS each enforce access themselves.
+ */
+async function foundersProxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  const target = request.nextUrl.clone();
+  target.pathname = `/founders${pathname === '/' ? '/dashboard' : pathname}`;
+  const rewrite = () => {
+    const response = NextResponse.rewrite(target, { request });
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    response.headers.set('Cache-Control', 'private, no-store');
+    return response;
+  };
+
+  let response = rewrite();
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll();
+        },
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+          response = rewrite();
+          cookiesToSet.forEach(({ name, value, options }) =>
+            response.cookies.set(name, value, options),
+          );
+        },
+      },
+    },
+  );
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user && !FOUNDERS_PUBLIC_PATHS.some((p) => pathname.startsWith(p))) {
+    const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host');
+    return NextResponse.redirect(new URL('/login', `${request.nextUrl.protocol}//${host}`));
+  }
+
+  return response;
+}
+
 /**
  * Next.js middleware — runs on protected routes only.
  * 1. Protects portal routes (requires authenticated customer)
@@ -12,6 +62,15 @@ import { NextResponse, type NextRequest } from 'next/server';
  * this middleware at all — see `config.matcher` below.
  */
 export async function middleware(request: NextRequest) {
+  const host = request.headers.get('host') ?? '';
+
+  // The founders' portal exists only on its own host: every path there maps into
+  // app/founders, and app/founders is unreachable from any other host.
+  if (FOUNDERS_HOST.test(host)) return foundersProxy(request);
+  if (request.nextUrl.pathname.startsWith('/founders')) {
+    return new NextResponse(null, { status: 404 });
+  }
+
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(
@@ -88,5 +147,11 @@ export const config = {
     '/admin/:path*',
     '/sign-in',
     '/sign-up',
+    '/founders/:path*',
+    // Everything on the founders' host except static files.
+    {
+      source: '/((?!_next/static|_next/image|.*\\.(?:png|jpg|jpeg|svg|ico|webp)$).*)',
+      has: [{ type: 'header', key: 'host', value: 'admin\\.(distaura\\.com|localhost(:\\d+)?)' }],
+    },
   ],
 };
